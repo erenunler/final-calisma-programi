@@ -280,6 +280,170 @@ body.calm .cloud,body.calm .fly{display:none}
   .notes div:empty::before{content:""}
   [data-name]{border:0}
 }
+/* ===== KEDİ GÜNCELLEMESİ ===== */
+/* Sera */
+.s-head{transform-origin:120px 130px;transition:transform .35s}
+.s-cat{transform-origin:120px 232px}
+.m-yawn,.tongue,.lickpaw,.mug{display:none}
+[data-mood=happy] .s-head{animation:nuzzle 1.1s ease-in-out infinite alternate}
+@keyframes nuzzle{from{transform:rotate(-6deg)}to{transform:rotate(7deg) translateY(3px)}}
+[data-mood=sleep] .s-head{transform:translateY(9px) rotate(5deg)}
+[data-mood=angry] .paw{animation:swat .36s ease-in-out 6}
+
+[data-mood=lick] .e-open,[data-mood=knead] .e-open,[data-mood=yawn] .e-open,[data-mood=yawn] .m-cat{display:none}
+[data-mood=lick] .e-happy,[data-mood=knead] .e-happy,[data-mood=yawn] .e-sleep,[data-mood=yawn] .m-yawn,[data-mood=lick] .tongue,[data-mood=lick] .lickpaw{display:inline}
+[data-mood=lick] .paw{visibility:hidden}
+[data-mood=lick] .lickpaw{transform-origin:150px 200px;animation:lickp .5s ease-in-out infinite alternate}
+@keyframes lickp{from{transform:rotate(-3deg)}to{transform:rotate(4deg) translateY(-8px)}}
+[data-mood=lick] .s-head{animation:nod .5s ease-in-out infinite alternate}
+@keyframes nod{from{transform:rotate(3deg) translateY(4px)}to{transform:rotate(7deg)}}
+
+[data-mood=yawn] .s-head{transform:rotate(-7deg) translateY(-5px)}
+[data-mood=yawn] .m-yawn{transform-origin:120px 112px;animation:yawn 2.6s ease-in-out both}
+@keyframes yawn{0%,100%{transform:scale(.25)}30%,72%{transform:scale(1.12)}}
+
+[data-mood=alert] .s-head{animation:look 2.2s ease-in-out infinite alternate}
+@keyframes look{0%,30%{transform:translate(-5px,-9px) rotate(-5deg)}60%,100%{transform:translate(5px,-9px) rotate(6deg)}}
+[data-mood=alert] .ear{transform:rotate(8deg)}
+[data-mood=alert] .pupil circle:nth-child(-n+2),[data-mood=hunt] .pupil circle:nth-child(-n+2),[data-mood=zoom] .pupil circle:nth-child(-n+2){r:11.2px}
+[data-mood=alert] .s-tail,[data-mood=hunt] .s-tail{animation-duration:.5s}
+
+[data-mood=blinky] .blink{animation:slowblink 2.1s ease-in-out infinite}
+@keyframes slowblink{0%,20%,90%,100%{transform:scaleY(1)}45%,65%{transform:scaleY(.08)}}
+[data-mood=blinky] .s-head{transform:rotate(-6deg)}
+
+[data-mood=knead] .paw-l{animation:knead .6s ease-in-out infinite alternate}
+[data-mood=knead] .paw{animation:knead .6s ease-in-out infinite alternate-reverse}
+@keyframes knead{from{transform:translateY(0)}to{transform:translateY(-15px)}}
+
+[data-mood=hunt] .ear{transform:rotate(-12deg)}
+[data-mood=hunt] .s-cat{animation:hunt 2.8s ease-in-out both}
+@keyframes hunt{0%,100%{transform:none}10%,18%,26%,34%,42%,50%{transform:translate(-5px,6px) scale(1.07,.86)}14%,22%,30%,38%,46%{transform:translate(5px,6px) scale(1.07,.86)}64%{transform:translateY(-78px) scale(.94,1.12)}80%{transform:scale(1.1,.88)}}
+
+[data-mood=zoom] .s-cat{animation:zoom 1.7s linear 2}
+@keyframes zoom{0%,50%,100%{transform:none}12%{transform:translate(-70px,-48px) rotate(-12deg)}24%{transform:translate(-140px,8px)}37%{transform:translate(-70px,-52px) rotate(12deg)}62%{transform:translate(55px,-48px) rotate(12deg)}74%{transform:translate(105px,8px)}87%{transform:translate(52px,-46px) rotate(-12deg)}}
+
+[data-mood=push] .mug{display:inline;transform-origin:173px 212px;animation:mug 3.2s ease-in both}
+@keyframes mug{0%{opacity:0}8%,28%{opacity:1;transform:none}55%{transform:translate(38px,0)}64%{transform:translate(48px,8px) rotate(35deg)}86%{opacity:1;transform:translate(68px,74px) rotate(160deg)}100%{opacity:0;transform:translate(68px,74px) rotate(160deg)}}
+[data-mood=push] .paw{animation:pushp 3.2s ease-in-out both}
+@keyframes pushp{0%,26%,100%{transform:none}55%,74%{transform:rotate(-64deg)}}
+[data-mood=push] .s-head{transform:rotate(5deg)}
+
+/* Diğer kediler */
+[data-mode=groom] .p-sit,[data-mode=shake] .p-sit,[data-mode=sniff] .p-sit,[data-mode=swim] .p-swim,[data-mode=roll] .p-roll,[data-mode=leap] .p-walk{display:inline}
+.lick-paw{display:none}
+[data-mode=groom] .sit-paw{visibility:hidden}
+[data-mode=groom] .lick-paw{display:inline;transform-origin:65px 62px;animation:lickp .4s ease-in-out infinite alternate}
+[data-mode=groom] .sit-head{animation:sniffh .4s ease-in-out infinite alternate}
+[data-mode=sniff] .sit-head{animation:sniffh .28s ease-in-out infinite alternate}
+@keyframes sniffh{from{transform:translate(1px,2px)}to{transform:translate(5px,8px)}}
+.kick{transform-box:fill-box;transform-origin:50% 100%}
+[data-mode=roll] .kick.a{animation:leg .35s ease-in-out infinite alternate}
+[data-mode=roll] .kick.b{animation:leg .35s ease-in-out infinite alternate-reverse}
+[data-mode=roll] .p-roll{transform-origin:50px 80px;animation:rollb .9s ease-in-out infinite alternate}
+@keyframes rollb{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+[data-mode=shake] .p-sit{transform-origin:56px 82px;animation:shake .08s linear infinite alternate}
+@keyframes shake{from{transform:rotate(-8deg) scaleX(1.12)}to{transform:rotate(8deg) scaleX(.94)}}
+
+/* Göl ve ıslaklık */
+.cat.wet svg{filter:brightness(.72) saturate(1.2);transform:scaleX(calc(var(--f,1)*.84))}
+.cat .wake{display:none;position:absolute;left:0;top:0}
+.cat[data-mode=swim] .wake{display:block}
+.cat.wet .wake{filter:none;transform:none}
+.night .cat.wet .wake{filter:brightness(.72)}
+.wake .ripple{animation-duration:1.8s}
+.wake .r2{animation-delay:-.9s}
+[data-mode=swim] .p-swim{transform-origin:52px 70px;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-2px) rotate(-3deg)}to{transform:translateY(4px) rotate(3deg)}}
+[data-mode=swim] .paddle.a{animation:paddle .38s ease-in-out infinite alternate}
+[data-mode=swim] .paddle.b{animation:paddle .38s ease-in-out infinite alternate-reverse}
+@keyframes paddle{from{transform:translateY(5px)}to{transform:translate(4px,-7px)}}
+.drips{display:none}
+.cat.wet .drips{display:block}
+.cat[data-mode=swim] .drips{display:none}
+.drips i{position:absolute;top:66%;left:30%;width:5px;height:8px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#6cc7df;animation:drip .9s ease-in infinite}
+.drips i:nth-child(2){left:50%;animation-delay:-.3s}
+.drips i:nth-child(3){left:68%;animation-delay:-.6s}
+@keyframes drip{from{transform:none;opacity:1}to{transform:translateY(24px);opacity:0}}
+.drop{position:absolute;z-index:5500;width:7px;height:9px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#6cc7df;pointer-events:none;animation:dropf .75s ease-out forwards}
+@keyframes dropf{45%{transform:translate(calc(var(--x)*.6),calc(var(--h)*-1));animation-timing-function:ease-in}100%{transform:translate(var(--x),16px);opacity:0}}
+.ring{position:absolute;width:44px;height:16px;margin:-8px 0 0 -22px;border:3px solid #fff;border-radius:50%;pointer-events:none;animation:ring .9s ease-out forwards}
+@keyframes ring{from{transform:scale(.4)}to{transform:scale(4);opacity:0}}
+.print{position:absolute;z-index:1;width:11px;height:7px;border-radius:50%;background:#3f8fa3;pointer-events:none;animation:dryout 4.5s linear forwards}
+@keyframes dryout{from{opacity:.6}to{opacity:0}}
+
+/* ===== HAREKETLİ SERA + SAYAÇ ===== */
+.stump{position:absolute;overflow:visible;pointer-events:none}
+#seraBtn{transform-origin:50% 89.6%;touch-action:none;cursor:grab}
+.bubble{left:calc(50% + var(--bx,0px));bottom:calc(100% - 2px - var(--drop,0px))}
+.bubble::after{left:calc(50% - var(--bx,0px))}
+.zz{top:calc(6% + var(--drop,0px))}
+.sw{display:none;transform-origin:120px 0;transform:scaleX(var(--sf,1))}
+.sera-spot[data-mode=walk] .sw,.sera-spot[data-mode=leap] .sw{display:inline}
+.sera-spot[data-mode=walk] .s-cat,.sera-spot[data-mode=leap] .s-cat{display:none}
+.sera-spot.dash .leg.a,.sera-spot.dash .leg.b{animation-duration:.24s}
+.sw-tail{transform-origin:50px 172px;animation:stail .7s ease-in-out infinite alternate}
+.sera-spot[data-mood=play] .s-cat{transform:scaleX(var(--sf,1))}
+[data-mood=held] .s-cat{transform-origin:120px 40px;animation:hang .5s ease-in-out infinite alternate}
+@keyframes hang{from{transform:rotate(-6deg) scaleY(1.07)}to{transform:rotate(6deg) scaleY(1.07)}}
+[data-mood=held] .ear{transform:rotate(-24deg)}
+[data-mood=held] .pupil circle:nth-child(-n+2){r:11.2px}
+.sera-spot.wet #seraBtn{filter:brightness(.72) saturate(1.2)}
+.glasses,.book{display:none}
+[data-mood=focus] .glasses,[data-mood=focus] .book{display:inline}
+[data-mood=focus] .s-head{animation:read 4s ease-in-out infinite alternate}
+@keyframes read{from{transform:translateY(5px) rotate(-3deg)}to{transform:translateY(5px) rotate(3deg)}}
+[data-mood=focus] .pupil{animation:scan 4s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translate(-3px,3px)}to{transform:translate(3px,3px)}}
+.page{transform-origin:120px 0;animation:page 8s ease-in-out infinite}
+@keyframes page{0%,80%{transform:scaleX(1)}92%,100%{transform:scaleX(-1)}}
+#yarn{position:absolute;left:0;top:0;right:auto;bottom:auto;width:46px;padding:0;border:0;background:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#thread{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+#thread path{fill:none;stroke:#e8629a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+.pomo{max-width:1280px;margin:4px auto 20px;padding:20px 24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(59,47,74,.08);display:grid;grid-template-columns:1fr 236px 1.15fr;gap:26px;align-items:center}
+.pomo-sera{display:flex;flex-direction:column;align-items:center;gap:10px}
+.p-face svg{display:block;width:132px;overflow:visible}
+.p-say{padding:11px 16px;border-radius:16px;background:#eef8f1;font-size:14.5px;font-weight:600;line-height:1.45;text-align:center;max-width:330px;min-height:44px}
+.pomo-clock{position:relative}
+.pomo-clock svg{display:block;width:100%}
+.petal-bg{fill:#edf3ea}
+.petal-on{fill:#FB9DD8;stroke:#c95f9f;stroke-width:1.2}
+[data-phase=break] .petal-on{fill:#4DD0DC;stroke:#2795a1}
+.pomo-read{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.pomo-read span{font-size:13px;font-weight:700;color:var(--rose)}
+[data-phase=break] .pomo-read span{color:var(--teal)}
+.pomo-read strong{font-size:33px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.pomo-read small{max-width:112px;font-size:11.5px;font-weight:600;line-height:1.3;color:var(--muted)}
+.pomo h2{font-size:22px;margin-bottom:10px}
+.pomo fieldset{border:0;margin:0;padding:0;min-width:0}
+.pomo fieldset:disabled{opacity:.5}
+.seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:#e4f3e9}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(59,47,74,.18)}
+.p-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:13.5px;font-weight:600}
+.p-row input,.p-row select{font:inherit;color:inherit;padding:7px 10px;border:1px solid #cdbfd8;border-radius:10px;background:#fff}
+.p-row input{width:66px}
+.p-row select{max-width:100%}
+.p-btn{border:1px solid var(--line);background:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700}
+.p-btn.main{background:#FB9DD8;border-color:#FB9DD8}
+.p-today{margin-top:12px;font-size:13.5px;line-height:1.5}
+#pFish{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+#pFish svg{width:32px;height:17px}
+.p-pill{position:fixed;right:18px;bottom:18px;z-index:70;max-width:290px;padding:10px 18px;border:0;border-radius:20px;background:#3b2f4a;color:#fff;text-align:left;font-size:13.5px;font-weight:600;line-height:1.4;box-shadow:0 10px 28px rgba(59,47,74,.35)}
+.p-pill b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+  .pomo{grid-template-columns:1fr;margin:4px 8px 18px;padding:16px;gap:16px}
+  .pomo-sera{flex-direction:row}
+  .p-face svg{width:88px}
+  .p-say{flex:1;text-align:left;font-size:14px}
+  .pomo-clock{width:236px;margin:0 auto}
+}
+@media(max-width:760px){
+  #yarn{width:36px}
+  .p-pill{top:10px;right:10px;bottom:auto;max-width:230px;padding:8px 14px}
+}
+
 </style>
 </head>
 <body>
@@ -781,7 +945,7 @@ body.calm .cloud,body.calm .fly{display:none}
     { name:'Fettoş', fur:'#e99c52', dark:'#c4712c', light:'#fdebd6', eye:'#7fc36b', mark:'stripe' },
     { name:'Zeytin', fur:'#3d3945', dark:'#2b2832', light:'#ffffff', eye:'#f2cf4a', mark:'bib' },
     { name:'Duman', fur:'#97a1b1', dark:'#727d8f', light:'#e8ecf2', eye:'#f0a94b', mark:'stripe' },
-    { name:'Boncuk', fur:'#fbf5ec', dark:'#e2d6c6', light:'#ffffff', eye:'#6fb2e4', mark:'patch' }
+    { name:'Tarçın', fur:'#fbf5ec', dark:'#e2d6c6', light:'#ffffff', eye:'#6fb2e4', mark:'patch' }
   ];
   function catSvg(c) {
     const head = (x, y, shut) => `<g transform="translate(${x} ${y})">
@@ -1119,6 +1283,1011 @@ body.calm .cloud,body.calm .fly{display:none}
     save();
     renderAll();
   });
+  /* ===== KEDİ GÜNCELLEMESİ ===== */
+  /* ----- Yeni replikler ----- */
+  const add = (key, ...lines) => { SAY[key] = [...(SAY[key] || []), ...lines]; };
+  add('idle',
+    'Sana güveniyorum. Mama saatimi emanet edecek kadar.',
+    'Kapıyı kapatma. Geçmeyeceğim ama kapatma.',
+    'Az önce boşluğa baktım. Boşluk sınavdan korkmuyor, sen de korkma.',
+    'Klavyenin üstüne yatsam ödev sayılır mı?',
+    'Ben dokuz canlıyım, finaller tek canlı. Avantaj bizde.',
+    'O kargo kutusunu atma. Planlarım var.',
+    'Kahveni bitir ama bardağı kenarda bırakma. Patim kayabilir.',
+    'Biri mutfakta poşet açtı. Yanlış alarmsa affetmem.',
+    'Sandalyene göz koydum. Kalkarsan benim, o yüzden otur ve çalış.',
+    'Az çalışıp çok mırlamak bende işe yarıyor. Sende yaramaz.');
+  add('pet',
+    'Göbeğim açık ama bu bir tuzak.',
+    'Biraz daha. Hayır, orası değil. Evet, orası.',
+    'Mırlama motoru çalıştı. Durdurma düğmesi yok.',
+    'Elin ders kokuyor. Onayladım.',
+    'Sevgini kabul ettim. Makbuz vermiyorum.');
+  add('angry',
+    'Isırdım sayılır!',
+    'Bu, son uyarının sonuydu!',
+    'Kulaklarım yattı. Kulaklarım yattıysa konu kapanmıştır!',
+    'Adını deftere yazdım. Defterim yok ama yazdım!',
+    'Hıhhh! Mama saatine kadar konuşmuyoruz!');
+  add('grump',
+    'Kütüğüm dün daha yumuşaktı.',
+    'Şu bulut bana benzemeye çalışıyor. Olmamış.',
+    'Kelebek selam vermeden geçti.',
+    'Herkes dolaşıyor. Burası yol geçen hanı mı?');
+  add('play',
+    'Yumak bir, Sera üç yüz.',
+    'Dolandım. Hayır, dolanmadım. Stil bu.',
+    'İpin ucunu kaçırma. Derste de, burada da.',
+    'Yumağı yendim. Herkes görsün.');
+  add('nap', 'Bir gözüm açık. Hangisi olduğunu söylemem.', 'Şarj oluyorum. Fişi çekme.');
+  add('wake', 'Kim dokundu? Sen miydin? Şanslısın.', 'Beş dakika demiştim, daha dört oldu.');
+  add('night',
+    'Bu saatte iki şey ayakta: ben ve senin kaygın. İkisi de uyusun.',
+    'Yatağını ısıttım. Yani yatağını aldım. Kenara kıvrıl, uyu.',
+    'Işığı kapat. Ben zaten görüyorum.');
+  add('done',
+    'Bir blok bitti. Gel, kafa tokuşturalım.',
+    'Başardın. Şaşırmadım, sadece gözlerim büyük.',
+    'Not aldım: iyi insan. Devam et.',
+    'Bunu kutlamak için uyuyacağım.');
+  add('undo', 'Tamam, kimseye söylemem. Ama gördüm.');
+  add('jealous',
+    'Kokusu farklı, tavrı farklı, yeri hiç burası değil!',
+    'Kira ödüyor mu bu?',
+    'Bir kütük, bir Sera. Hesap basit!');
+  add('friend', 'Yanımda dursun. Beni daha güzel gösteriyor.');
+  add('envy',
+    'Önce elini yıka, sonra beni sev.',
+    'Kaç saniye sevdiğini saydım. Benden bir fazla.',
+    'Tabii tabii. Ben de manzaraya bakıyordum zaten.');
+  add('splash',
+    'Cup! On üzerinden dört. Kuyruk kapalı değildi.',
+    'Islak kedi, kuru kedinin yarısı kadardır. Bilim.',
+    'Ben suya girmem. Su bana gelsin, kabımda.',
+    'Çıkınca yanıma gelmesin. Silkelenecek, biliyorum.',
+    'Yüzüyor mu, panikliyor mu? Dışarıdan aynı görünüyor.');
+  add('splashBoncuk',
+    'Fettoş suyu seviyor. Ailede konuşmadığımız bir konu.',
+    'Fettoş\'u suya atmak ceza değil, tatil.',
+    'Van kedisi tarafı ağır bastı. Rahatsız etme.');
+  add('wetNear',
+    'ISLAK! Islak getirdin! Tıss!',
+    'Bir damla bile değmeyecek. BİR DAMLA!',
+    'Önce kurusun, sonra tanışırız.');
+  add('lick',
+    'Banyo saati. Arkanı dön.',
+    'Önce pati, sonra yüz, sonra dünya.',
+    'Temizlik ciddi iş. Sen de masanı topla.',
+    'Kendim yıkanıyorum, çünkü bu kaliteyi kimse tutturamıyor.');
+  add('yawn',
+    'Aaaaavv... Sıkıldığımdan değil, güzel olduğumdan.',
+    'Esnemek bulaşıcıdır. Sen esneme, çalış.',
+    'Dişlerimi gördün. Bilgin olsun.');
+  add('alert',
+    'Şşş. Bir şey duydum. Belki mama, belki hiçbir şey.',
+    'Sen de gördün mü? Görmedin. Güzel, kimseye söyleme.',
+    'Yukarıda bir nokta var. Nokta kıpırdadı.',
+    'Dolap kapağı sesi. Üç oda öteden tanırım.');
+  add('love',
+    'Yavaşça göz kırptım. Kedi dilinde bunun anlamı büyük.',
+    'Sana göz kırptım. Şımarma.',
+    'Seni seviyorum demedim. Gözüme toz kaçtı.');
+  add('knead',
+    'Hamur yoğuruyorum. Ortada hamur yok ama emek var.',
+    'Kütüğü yumuşatıyorum. On yıla hazır olur.',
+    'Sol pati, sağ pati, tekrar. Sen de konuyu böyle çalış.');
+  add('hunt',
+    'Poponu salla, hedefe kilitlen, atla. Sınav taktiği bu.',
+    'Kelebek! Bu sefer kaçamazsın!',
+    'Iskaladım sanma. Isınma turuydu.');
+  add('zoom',
+    'Neden koşuyorum bilmiyorum ama durmuyorum!',
+    'Arkamda kimse yok. Yine de koşuyorum!',
+    'Kimse yetişemiyor! Kimse denemiyor ama yetişemiyor!',
+    'Enerji boşaltıyorum. Sen de ayağa kalk, iki tur at.');
+  add('push',
+    'Bardak oradaydı. Artık değil.',
+    'İttim, düştü. Newton haklıymış, Fizik I için not al.',
+    'Göz teması kurarak ittim. Kuralı böyle.',
+    'Bir bardak eksildi. Masan artık daha düzenli.');
+
+  // Derslere özel replikler (dersin ilk kelimesiyle eşleşir)
+  const DERS = {
+    'Fizik': ['İş, kuvvet çarpı yoldur. Ben yatıyorum, yol sıfır. Bilimsel olarak iş yapmıyorum.', 'Kedi dört ayak üstüne düşer. Momentum sorusunda sen de öyle yap.', 'Masadan itilen bardağın atış hareketini yıllardır inceliyorum.'],
+    'Kimya': ['Mama artı su, yaş mama. Tepkime tek yönlü, geri vermiyorum.', 'Kedi sıvıdır, bulunduğu kabın şeklini alır. Deney için bir kutu getir.'],
+    'Matematik': ['İntegral, kıvrılmış bir kedinin altında kalan alandır.', 'Artı C\'yi unutma. C, "cat" demek.'],
+    'Lineer': ['Matris de bir kutudur. Kutuysa otururum.', 'Satırları topla, sütunları topla, sonra beni kucağına topla.'],
+    'Bilişim': ['Algoritma şu: Miyavla. Mama gelmediyse başa dön.', 'Excel tablosuna yattım. Hücreler birleştirildi.'],
+    'İngilizce': ['"Feed the cat." Çok önemli bir kalıp. Yüksek sesle tekrar et.', 'Present perfect: "I have not been fed." Çok acıklı bir cümle.'],
+    'Atatürk': ['Olayları tarih sırasına diz. Ben öğünlerimi öyle ezberledim.', 'Neden ve sonuç diye çalış. Öyle bağlayınca tarihler akılda kalıyor.'],
+    'Biyomedikal': ['İş güvenliğinde birinci kural: kuyruğa basılmaz.', 'Koruyucu gözlük tak. Bende gözler zaten büyük, sen tak.'],
+    'Türk': ['Miyav bir ünlemdir. Sonuna ünlem işareti konur. Miyav!', 'Özne: kedi. Yüklem: uyuyor. Kusursuz cümle.'],
+    'Zihnini': ['Zihnini temizle. Ben patimden başlıyorum, sen pencereyi aç.', 'Bu bir mola. Kitaba bakarsan üstüne yatarım.']
+  };
+  const TALK = {
+    'Tarçın': { chat: ['Mama mı dediniz?', 'Karnım aç.', 'Bu çiçek yenir mi?'], swim: ['SU! SU ISLAK!', 'İmdaat! ...derin değilmiş.', 'Burada balık var mı?'], wet: ['Kuruyunca konuşuruz.', 'Kulağıma su kaçtı.'] },
+    'Zeytin': { chat: ['Ben hep şıktım.', 'Fotoğrafımı çek.', 'Smokinime dokunma.'], swim: ['Planlıydı.', 'Bunu kimse görmedi.', 'Şıklığım bozulmadı.'], wet: ['Smokinim çekti!', 'Kuru temizleme lütfen.'] },
+    'Duman': { chat: ['Beş dakika daha...', 'Hava tam uykuluk.', 'Acelesi ne ki?'], swim: ['Su yatağı. Fena değil.', 'Burada da uyunur.', 'Akıntı yok, dert yok.'], wet: ['Ağırlaştım.', 'Güneş ne tarafta?'] },
+    'Fettoş': { chat: ['Oynayalım mı?', 'Hop hop!', 'Göl ne tarafta?'], swim: ['Bir tur daha!', 'Kelebek stil!', 'Siz de gelin!'], wet: ['Yine girelim!', 'Vanlıyım, alışığım!'] }
+  };
+
+  /* ----- Sera'nın yeni hareketleri ----- */
+  const wrapG = (cls, nodes) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', cls);
+    nodes[0].before(g);
+    g.append(...nodes);
+    return g;
+  };
+  {
+    const svg = $('seraBtn').querySelector('svg'), body = svg.querySelector('.s-body'), kids = [...body.children];
+    kids.find(n => n.tagName === 'g' && !n.classList.length).classList.add('paw-l');
+    const head = wrapG('s-head', kids.slice(kids.findIndex(n => n.classList.contains('ear'))));
+    head.insertAdjacentHTML('beforeend',
+      `<g class="m-yawn"><path fill="#a93a48" d="M103 112q17-9 34 0 5 28-17 30-22-2-17-30z"/><path fill="#f08a9a" d="M110 131q10-9 20 0-3 9-10 9t-10-9z"/><path fill="#fff" d="M108 112l4 9 4-10zM124 111l4 10 4-9z"/></g>
+       <path class="tongue" fill="#f08a9a" d="M113 118h14q0 13-7 13t-7-13z"/>`);
+    body.insertAdjacentHTML('beforeend',
+      `<g class="lickpaw"><path fill="none" stroke="#5b4334" stroke-width="24" stroke-linecap="round" d="M150 200c8-22 0-44-14-58"/><path fill="none" stroke="#35241d" stroke-width="24" stroke-linecap="round" d="M150 170c-2-12-7-21-14-28"/><path stroke="#6b4e3f" stroke-width="2" stroke-linecap="round" d="M129 133l4 6M137 130l2 7"/></g>`);
+    wrapG('s-cat', [svg.querySelector('.s-tail'), body]);
+    svg.insertAdjacentHTML('beforeend',
+      `<g class="mug"><path fill="none" stroke="#8fc7d6" stroke-width="5" d="M185 203q12 0 12 9t-12 9"/><path fill="#e9f7fa" stroke="#8fc7d6" stroke-width="2.500" d="M160 196h26v26q0 7-7 7h-12q-7 0-7-7z"/><circle cx="173" cy="215" r="4.500" fill="#f279ad"/><circle cx="167" cy="208" r="2" fill="#f279ad"/><circle cx="173" cy="206" r="2" fill="#f279ad"/><circle cx="179" cy="208" r="2" fill="#f279ad"/></g>`);
+  }
+  // [hareket, süre, replik grubu]
+  const SERA_ACTS = [
+    ['lick', 5200, 'lick'], ['yawn', 2700, 'yawn'], ['alert', 4600, 'alert'], ['blinky', 4400, 'love'],
+    ['knead', 5600, 'knead'], ['hunt', 2900, 'hunt'], ['zoom', 3500, 'zoom'], ['push', 3300, 'push']
+  ];
+  let lastAct = '';
+  function dersLine() {
+    const { date, min } = nowTR();
+    const s = SLOTS.find(s => min < toMin(s.slice(6)) && state.cells[`${date}__${s}`] && state.cells[`${date}__${s}`].text);
+    const lines = s && DERS[firstWord(state.cells[`${date}__${s}`].text)];
+    return lines ? pick(lines) : '';
+  }
+  function seraAct() {
+    const line = Math.random() < .25 && dersLine();
+    if (line) { mood('alert', 5500); return say(line); }
+    const list = SERA_ACTS.filter(a => a[0] !== lastAct);
+    const [m, ms, key] = list[Math.floor(Math.random() * list.length)];
+    lastAct = m;
+    mood(m, ms);
+    say(pick(SAY[key]));
+    if (m === 'blinky') hearts(G.sera.x, G.sera.y - G.sera.h * .75);
+  }
+  setInterval(() => {
+    if (still() || !gardenSeen || document.hidden) return;
+    const m = spot.dataset.mood;
+    if (m === '' ? Math.random() < .75 : m === 'sleep' && bedtime() && Math.random() < .5) seraAct();
+  }, 9000);
+  root.addEventListener('click', e => {
+    const tick = e.target.closest('.tick');
+    if (!tick || !state.done[tick.dataset.tick]) return;
+    const n = Object.keys(state.done).length, all = ORDER.filter(k => state.cells[k] && state.cells[k].text).length;
+    const lines = DERS[firstWord(state.cells[tick.dataset.tick].text)];
+    if (lines && n % 10 && n !== all && Math.random() < .6) say(pick(lines));
+  });
+
+  /* ----- Diğer kedilerin yeni pozları ----- */
+  cats.forEach(c => {
+    const info = CATS.find(x => x.name === c.name);
+    const svg = c.el.querySelector('svg'), sit = svg.querySelector('.p-sit'), head = sit.lastElementChild;
+    const sock = info.mark === 'bib' ? '#fff' : info.fur;
+    const tail = `fill="none" stroke="${info.mark === 'patch' ? info.dark : info.fur}" stroke-opacity="1" stroke-width="8" stroke-linecap="round"`;
+    const swimHead = head.cloneNode(true), rollHead = head.cloneNode(true);
+    wrapG('sit-head', [head]);
+    sit.querySelectorAll(':scope > rect')[1].classList.add('sit-paw');
+    sit.insertAdjacentHTML('beforeend', `<rect class="lick-paw" x="60" y="35" width="10" height="28" rx="5" fill="${sock}"/>`);
+    svg.firstElementChild.insertAdjacentHTML('beforeend',
+      `<g class="p p-swim"><path ${tail} d="M20 68C12 54 22 46 15 34"/><path fill="${info.fur}" d="M14 74C18 52 36 47 56 51l20 23z"/></g>
+       <g class="p p-roll"><path ${tail} d="M18 70C6 75 3 62 10 56"/><ellipse cx="48" cy="66" rx="35" ry="16" fill="${info.fur}"/><ellipse cx="48" cy="60" rx="24" ry="9" fill="${info.light}" stroke="none"/>
+         <rect class="kick a" x="26" y="36" width="9" height="25" rx="4.500" fill="${sock}"/><rect class="kick b" x="37" y="34" width="9" height="25" rx="4.500" fill="${sock}"/><rect class="kick a" x="56" y="34" width="9" height="25" rx="4.500" fill="${sock}"/><rect class="kick b" x="67" y="37" width="9" height="25" rx="4.500" fill="${sock}"/></g>`);
+    const swimG = svg.querySelector('.p-swim');
+    swimHead.setAttribute('transform', 'translate(72 46)');
+    swimG.append(swimHead);
+    swimG.insertAdjacentHTML('beforeend', `<circle class="paddle a" cx="88" cy="67" r="5.500" fill="${sock}"/><circle class="paddle b" cx="62" cy="69" r="5.500" fill="${sock}"/>`);
+    rollHead.setAttribute('transform', 'translate(88 64) rotate(115)');
+    svg.querySelector('.p-roll').append(rollHead);
+    c.el.querySelector('.cat-say').insertAdjacentHTML('beforebegin',
+      `<svg class="wake" viewBox="0 0 110 84" aria-hidden="true"><ellipse cx="52" cy="75" rx="46" ry="8" fill="#93dbe8"/><ellipse class="ripple" cx="52" cy="74" rx="40" ry="8" fill="none" stroke="#fff" stroke-width="2"/><ellipse class="ripple r2" cx="52" cy="74" rx="40" ry="8" fill="none" stroke="#fff" stroke-width="2"/></svg>
+       <span class="drips"><i></i><i></i><i></i></span>`);
+  });
+
+  /* ----- Su efektleri ----- */
+  function fx(cls, x, y, css = '') {
+    const s = document.createElement('span');
+    s.className = cls;
+    s.style.cssText = `left:${x}px;top:${y}px;${css}`;
+    s.addEventListener('animationend', () => s.remove());
+    garden.append(s);
+  }
+  function drops(x, y, n, spread) {
+    if (still()) return;
+    for (let i = 0; i < n; i++) fx('drop', x, y, `--x:${(Math.random() - .5) * 2 * spread}px;--h:${spread * (.35 + Math.random() * .7)}px`);
+  }
+
+  /* ----- Kedi davranışları (üstteki eski sürümlerin yerine geçer) ----- */
+  const SWIM_MS = 22000;          // gölde kalma süresi (Fettoş iki katı kalır)
+  const WET_MS = 26000;           // kuruma süresi
+  function setMode(c, m) {
+    c.mode = m;
+    c.el.dataset.mode = m;
+    if (m !== 'leap') { c.leap = null; c.lift = 0; }
+  }
+  function place(c) {
+    const w = G.small ? 66 : 92, h = w * 84 / 110, k = .82 + .3 * c.y / G.H;
+    c.el.style.width = w + 'px';
+    c.el.style.transform = `translate(${c.x - w / 2}px,${c.y - h - (c.lift || 0)}px) scale(${k})`;
+    c.el.style.zIndex = c.mode === 'held' ? 5000 : Math.round(c.y);
+    c.el.style.setProperty('--f', c.f);
+  }
+  function leap(c, x, y, high, then) {
+    if (still()) { c.x = x; c.y = y; then(); return place(c); }
+    setMode(c, 'leap');
+    if (Math.abs(x - c.x) > 2) c.f = x > c.x ? 1 : -1;
+    c.leap = { x0: c.x, y0: c.y, x, y, high, then, t0: performance.now() };
+  }
+  function sitFor(c, ms) { setMode(c, 'sit'); c.until = performance.now() + ms; }
+  function setWet(c, on) { c.wet = on; c.el.classList.toggle('wet', on); }
+
+  function pondTarget(c) {
+    const a = Math.random() * Math.PI * 2, r = .15 + Math.random() * .4;
+    c.tx = G.pond.x + Math.cos(a) * r * G.pond.rx;
+    c.ty = G.pond.y + Math.sin(a) * r * G.pond.ry + 8;
+  }
+  function enterPond(c) {
+    setMode(c, 'swim');
+    setWet(c, true);
+    c.until = performance.now() + SWIM_MS * (c.name === 'Fettoş' ? 2 : 1) + Math.random() * 6000;
+    drops(c.x, c.y - 12, 16, 70);
+    if (!still()) fx('ring', c.x, c.y - 8);
+    pondTarget(c);
+    talk(c, pick(TALK[c.name].swim));
+    mood('alert', 5000);
+    say(pick(c.name === 'Fettoş' ? SAY.splashBoncuk : SAY.splash));
+  }
+  function swim(c, t, dt) {
+    if (t > c.until) {
+      drops(c.x, c.y - 10, 10, 45);
+      return leap(c, c.x, Math.min(G.bottom, G.pond.y + G.pond.ry + 24), 46, () => shakeOff(c));
+    }
+    if (!inPond(c.x, c.y - 8, 6)) { c.x = G.pond.x; c.y = G.pond.y + 8; }
+    const dx = c.tx - c.x, dy = c.ty - c.y, d = Math.hypot(dx, dy);
+    if (d < 3) return pondTarget(c);
+    const v = Math.min(d, .016 * dt);
+    c.x += dx / d * v; c.y += dy / d * v;
+    if (Math.abs(dx) > 3) c.f = dx > 0 ? 1 : -1;
+    if (Math.random() < dt / 5500) talk(c, pick(TALK[c.name].swim));
+    if (Math.random() < dt / 1300) drops(c.x + c.f * 24, c.y - 14, 3, 20);
+    place(c);
+  }
+  function shakeOff(c) {
+    setWet(c, true);
+    if (still()) { sitFor(c, 0); setTimeout(() => setWet(c, false), 8000); return; }
+    setMode(c, 'shake');
+    c.until = performance.now() + 1500;
+    c.nextSpray = 0;
+    c.dryAt = performance.now() + WET_MS;
+    if (nearSera(c.x, c.y)) { mood('angry', 5000); say(pick(SAY.wetNear)); }
+  }
+  function drop(c) {
+    c.prey = null; c.goal = '';
+    if (inPond(c.x, c.y - 6)) enterPond(c);
+    else if (c.wet) shakeOff(c);
+    else if (nearSera(c.x, c.y)) {
+      if (Math.random() < .7) { mood('angry', 5000); say(pick(SAY.jealous)); talk(c, 'Kaçtım!'); run(c); }
+      else { mood('happy', 3500); say(pick(SAY.friend)); sitFor(c, 9000); }
+    } else sitFor(c, 2500);
+    place(c);
+  }
+  function petCat(c) {
+    if (c.mode === 'swim') { drops(c.x, c.y - 14, 8, 36); return talk(c, pick(TALK[c.name].swim)); }
+    if (c.wet) { talk(c, pick(TALK[c.name].wet)); return drops(c.x, c.y - 24, 5, 26); }
+    setMode(c, Math.random() < .5 ? 'roll' : 'sit');
+    c.until = performance.now() + 3600;
+    c.prey = null; c.goal = '';
+    place(c);
+    talk(c, pick(['mırrr', 'prrrt', 'miyav!', 'mır mır mır', 'göbek serbest']));
+    hearts(c.x, c.y - (G.small ? 60 : 84));
+    if (++petCount % 3 === 0) { mood('annoyed', 3500); say(pick(SAY.envy)); }
+  }
+  function rest(c, t) {
+    c.prey = null;
+    if (c.goal === 'sniff') { c.goal = ''; c.f = 1; setMode(c, 'sniff'); c.until = t + 2300; return place(c); }
+    const r = Math.random(), nap = c.wet ? 0 : bedtime() ? .35 : .16;
+    if (r < nap) { setMode(c, 'sleep'); c.until = t + 9000 + Math.random() * 9000; }
+    else if (r < nap + .24) { setMode(c, 'groom'); c.until = t + 4200; }
+    else if (r < nap + .36) { setMode(c, 'roll'); c.until = t + 3800; }
+    else if (r < nap + .5) {
+      const x = clamp(c.x + c.f * 40, 30, G.W - 30);
+      leap(c, blocked(x, c.y) ? c.x : x, c.y, 48, () => sitFor(c, 1600));
+    }
+    else if (r < nap + .6 && !c.wet) {
+      const o = cats.filter(x => x !== c && !x.wet && x.mode !== 'held')[0 | Math.random() * 2];
+      if (o) { c.prey = o; c.preyUntil = t + 7000; c.fast = t + 7000; setMode(c, 'walk'); talk(c, 'Kaç!'); o.prey = null; o.goal = ''; o.fast = t + 3200; target(o); }
+      else sitFor(c, 2500);
+    }
+    else sitFor(c, 2500 + Math.random() * 4000);
+    if (!c.prey && c.mode !== 'sleep' && Math.random() < .25) talk(c, pick(TALK[c.name].chat));
+    place(c);
+  }
+  function nextMove(c) {
+    if (c.mode === 'shake') { talk(c, pick(TALK[c.name].wet)); return target(c); }
+    if (c.mode === 'sniff' && Math.random() < .5) { talk(c, 'Hapşu!'); return leap(c, c.x, c.y, 24, () => sitFor(c, 1800)); }
+    target(c);
+    const open = ORDER.filter(k => state.done[k] && state.cells[k] && state.cells[k].text);
+    if (open.length && Math.random() < .35) {
+      const s = plants[open[Math.floor(Math.random() * open.length)]].style;
+      const x = parseFloat(s.left) - 16, y = Math.min(G.bottom, parseFloat(s.top) + parseFloat(s.height));
+      if (x > 30 && !blocked(x, y)) { c.tx = x; c.ty = y; c.goal = 'sniff'; }
+    }
+  }
+  function moveCat(c, t, dt) {
+    if (c.mode === 'held') return;
+    if (c.wet && c.mode !== 'swim' && c.mode !== 'leap' && t > c.dryAt) { setWet(c, false); talk(c, 'Kurudum.'); }
+    if (c.mode === 'leap') {
+      const l = c.leap, u = clamp((t - l.t0) / 520, 0, 1);
+      c.x = l.x0 + (l.x - l.x0) * u;
+      c.y = l.y0 + (l.y - l.y0) * u;
+      c.lift = 4 * l.high * u * (1 - u);
+      if (u === 1) { setMode(c, 'sit'); l.then(); }
+      return place(c);
+    }
+    if (c.mode === 'swim') return swim(c, t, dt);
+    if (c.mode !== 'walk') {
+      if (c.mode === 'shake' && t > c.nextSpray) { c.nextSpray = t + 100; drops(c.x, c.y - 34, 5, 66); }
+      if (t > c.until) nextMove(c);
+      return;
+    }
+    if (c.prey) {
+      const o = c.prey;
+      if (t > c.preyUntil || o.mode === 'held' || o.mode === 'swim') return rest(c, t);
+      c.tx = o.x; c.ty = o.y;
+      if (Math.hypot(o.x - c.x, o.y - c.y) < (G.small ? 34 : 48)) {
+        c.prey = null;
+        talk(c, 'Yakaladım!');
+        leap(c, c.x, c.y, 30, () => sitFor(c, 2500));
+        if (o.mode !== 'leap') leap(o, o.x, o.y, 40, () => run(o));
+        return;
+      }
+    }
+    const dx = c.tx - c.x, dy = c.ty - c.y, d = Math.hypot(dx, dy);
+    if (d < 4) return rest(c, t);
+    const v = Math.min(d, (c.fast > t ? .17 : c.wet ? .05 : .034) * dt), nx = c.x + dx / d * v, ny = c.y + dy / d * v;
+    if (blocked(nx, ny) && !blocked(c.x, c.y)) { c.goal = ''; return rest(c, t); }
+    c.x = nx; c.y = ny;
+    if (Math.abs(dx) > 2) c.f = dx > 0 ? 1 : -1;
+    if (c.wet && (c.trail = (c.trail || 0) + v) > 20) { c.trail = 0; fx('print', c.x - 5 + (Math.random() - .5) * 10, c.y - 5); }
+    place(c);
+  }
+  function step(t) {
+    const dt = Math.min(50, t - lastT);
+    lastT = t;
+    if (gardenSeen && !still()) cats.forEach(c => moveCat(c, t, dt));
+    requestAnimationFrame(step);
+  }
+  function applyCalm() {
+    document.body.classList.toggle('calm', !!state.calm);
+    $('calmBtn').setAttribute('aria-pressed', !!state.calm);
+    if (still()) cats.forEach((c, i) => { if (c.mode !== 'swim') { setMode(c, i % 2 ? 'sleep' : 'sit'); place(c); } });
+  }
+  /* ===== HAREKETLİ SERA + SAYAÇ ===== */
+  add('held', 'İNDİR BENİ! Yani... beş saniye daha.', 'Ben taşınmam. Taşınıyorsam da bu benim fikrimdi.', 'Yüksekten bakınca notların daha dağınıkmış.', 'Karnımdan değil! Tamam, orası olur.');
+  add('putDown', 'Buraya mı? Emin misin? Peki, burası da benim artık.', 'İniş yumuşaktı. Yedi puan.', 'Kütüğümü özledim. İki dakikada özledim.');
+  add('seraWet', 'SU?! BANA?! Mahkemede görüşürüz!', 'Bunu yapan elleri hatırlayacağım. İki tane, beş parmaklı!', 'Ben Siyam\'ım, süngerim yok! TISSS!');
+  add('yarnWin', 'Yumak etkisiz hale getirildi. Bahçe güvende.', 'Bitti. Ben kazandım, ip kaybetti, tutanak tutulsun.', 'Tamam, yoruldum. Yumağa söyleme.');
+  add('yarnWet', 'Yumak suya düştü! Acil durum!', 'Yumağımı yıkadın mı? Kokumu yeni sindirmiştim!');
+  add('catChase', '{ad}! Kaç, çünkü geliyorum!', '{ad} bana yan baktı. Kovalama hakkım doğdu.', 'Kovalamaca! {ad} ebe değil, av!');
+  add('catCaught', 'Yakaladım! {ad} artık resmen benim.', 'Pat pat pat! Tırnak yok, sadece saygı.', '{ad} pes etti. Kayıtlara geçsin.');
+  add('catGreet', '{ad}, gel. Burnunu uzat, resmi selamlaşma.', '{ad} bugün fena kokmuyor. Yanına gidiyorum.');
+  add('catRace', 'Bu sefer sen kovala {ad}! Yetişirsen.', 'Kaçıyorum! Korkudan değil, spor!');
+  add('catTie', 'Berabere. Yani ben kazandım.', 'İyi koştun. Benden sonra en iyisi sensin.');
+
+  add('tStart', 'Gözlüğümü taktım. Başlıyoruz.', 'Sayaç başladı. Ben kitabı tutarım, sen okursun.', 'Tamam, ciddiyet. Kuyruğum bile kıpırdamıyor.', 'Telefonu ters çevir. Ben üstüne otururdum ama uzaktayım.');
+  add('tResume', 'Döndün. Sayfanı kaybetmedim, patimle tuttum.', 'Kaldığımız yerden. Ben zaten hiç kalkmadım.');
+  add('tPause', 'Durdurduk. Kapıya kadar mı, buzdolabına kadar mı?', 'Sayaç durdu ama gözüm sende.', 'Çabuk dön, sandalyene oturacağım.');
+  add('tBreak', '{dk} dakika çalıştın! Mola senin, yumak benim.', '{dk} dakika bitti. Kalk, gerin. Gerinmeyi benden izle.', 'Zil çaldı! {dk} dakikanın hakkını verdin, şimdi oyun.');
+  add('tLong', 'Dört tur bitti! Uzun mola. Ben olsam bütün gün uyurdum, sen {mola} dakika dinlen.');
+  add('tSkip', 'Erken mola. Ben kimseyi yargılamam. Bakışlarım öyle.', 'Mola mı? Peki. Ama bunu mama saatinde hatırlatırım.');
+  add('tBack', 'Mola bitti. Yumağı bıraktım, sen de telefonu bırak.', 'Hadi, sandalye soğumadan. Soğursa ben ısıtırım, geri vermem.', 'Mola bitti. Gözlüğüm hazır, sen hazır mısın?');
+  add('tShort', 'Bu kadar mı? Ben esnerken daha uzun sürüyor.', 'Kısa bir rekor denemesiydi. Yarın değil, şimdi tekrar.');
+  add('tMid', '{dk} dakika da {dk} dakikadır. Kaydettim.', 'Erken bitti ama başladın. Zor olan oydu.');
+  add('tEnd', '{dk} dakika! Bugün mama senden, gurur benden.', '{dk} dakika çalıştın. Kucağını hazırla, geliyorum.');
+  add('tLast', 'Son beş dakika. Şimdi bırakırsan ayıp olur, bana ayıp.', 'Beş dakika kaldı. Son soruyu patinle tut, bırakma.');
+  // Çalışma süresi arttıkça söyledikleri (dakika: replikler)
+  const WORK_LINES = {
+    1: ['Bir dakika oldu. Ben bu sürede üç kere fikir değiştirirdim.', 'İlk dakika tamam. Gerisi aynısından.'],
+    5: ['Beş dakika. En zor kısmı geçtin: oturmak.', 'Beş dakika oldu. Telefon hâlâ orada. Kalsın orada.'],
+    10: ['On dakika! Ben bu sürede iki kere uyuyup uyanırım.', 'On dakika. Kuyruğum saygıyla dikildi.'],
+    15: ['On beş dakika. Kırmızı noktaya bile bu kadar bakamam.', 'Çeyrek saat oldu. Kitap seni sevmeye başladı.'],
+    20: ['Yirmi dakika. Mama kabım bu kadar uzun süre dolu kalmıyor.', 'Yirmi dakika. Kulaklarım sende, gözlerim kitapta.'],
+    25: ['Yirmi beş dakika! Bir balık kazandın. Balık bana, onur sana.', 'Yirmi beş dakika, bir balık! Bu iş ilişkimizi seviyorum.'],
+    30: ['Yarım saat. Omuzlarını indir. Kulaklarını değil, omuzlarını.', 'Yarım saat oldu. Su iç, sonra bana hayran kal, sonra devam.'],
+    40: ['Kırk dakika. Benim popom uyuştu, sen hâlâ sağlamsın.', 'Kırk dakika! Kırk kere maşallah diyecektim, mırladım.'],
+    45: ['Kırk beş dakika, tam bir ders saati. Zil çalsa kaçardım.'],
+    50: ['Elli dakika! İkinci balık. Kilo alıyorum, senin yüzünden.', 'Elli dakika. İki balık. Bugün ziyafet var.'],
+    60: ['BİR SAAT! Patilerimle alkışladım. Ses çıkmadı ama alkışladım.', 'Bir saat oldu! Kalk, bir gerin, geri gel. Yerini ben tutarım.'],
+    75: ['Yetmiş beş dakika, üç balık. Sana da bir şey ısmarlardım ama cebim yok.'],
+    80: ['Seksen dakika, tam bir program bloğu! ✓ işaretini koy, çiçeğin açsın.'],
+    90: ['Doksan dakika. Bir film süresi. Mola ver, jenerik aksın.'],
+    120: ['İKİ SAAT! Harika. Şimdi emir veriyorum: kalk, su iç, uzağa bak.'],
+    150: ['İki buçuk saat. Sen insansın, değil mi? Mola ver de emin olayım.'],
+    180: ['Üç saat. Gurur duyuyorum, biraz da endişeleniyorum. Mola. Hemen. Miyav.']
+  };
+  const BREAK_LINES = {
+    2: ['Ekrana değil, uzağa bak. Mesela bana. Ben hep uzaktayım.', 'Su içtin mi? İçmedin. Bakışından belli.'],
+    5: ['Mola güzel gidiyor. Omuzlarını çevir, bir tur da benim için.'],
+    10: ['On dakikadır moladayız. Ben alıştım, sen alışma.']
+  };
+
+  /* ----- Sera'nın yeni çizimleri ----- */
+  const stump = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  {
+    const svg = $('seraBtn').querySelector('svg');
+    stump.setAttribute('class', 'stump');
+    stump.setAttribute('viewBox', '0 0 240 270');
+    stump.setAttribute('aria-hidden', 'true');
+    stump.append(...svg.querySelectorAll(':scope > path, :scope > ellipse'));
+    spot.before(stump);
+    const head = spot.querySelector('.s-head');
+    head.insertAdjacentHTML('beforeend', `<g class="glasses" fill="none" stroke="#f2c230" stroke-width="4" stroke-linecap="round"><circle cx="96" cy="86" r="19"/><circle cx="144" cy="86" r="19"/><path d="M115 83q5-4 10 0M77 82l-15-6M163 82l15-6"/></g>`);
+    spot.querySelector('.s-cat').insertAdjacentHTML('beforeend',
+      `<g class="book" stroke="#a9764e" stroke-width="2.500" stroke-linejoin="round"><path fill="#fff8ea" d="M120 214c-14-11-36-12-54-7v35c18-5 40-4 54 7z"/><path fill="#fff8ea" d="M120 214c14-11 36-12 54-7v35c-18-5-40-4-54 7z"/><path class="page" fill="#fffdf6" d="M120 214c14-11 36-12 54-7v35c-18-5-40-4-54 7z"/><path fill="none" stroke="#cdb99a" stroke-width="2" d="M76 216q18-3 34 4M76 224q18-3 34 4M76 232q18-3 34 4M130 220q16-7 34-4M130 228q16-7 34-4"/></g>`);
+    svg.insertAdjacentHTML('beforeend',
+      `<g class="sw"><path class="sw-tail" fill="none" stroke="#35241d" stroke-width="15" stroke-linecap="round" d="M50 172C18 166 16 122 34 92"/>
+        <rect class="leg a" x="84" y="186" width="18" height="56" rx="9" fill="#2b1c17"/><rect class="leg b" x="144" y="186" width="18" height="56" rx="9" fill="#2b1c17"/>
+        <path fill="#d2b58f" d="M44 174c0-32 40-40 82-38 40 0 62 12 60 40-2 26-34 32-72 32s-70-6-70-34z"/><path fill="#b08f6c" opacity=".7" d="M48 164c6-22 40-30 78-28 30 0 48 8 56 22-30-10-90-12-134 6z"/><path fill="#f4e6cf" d="M150 152c22-2 36 8 34 26-2 18-18 27-36 27-10-14-9-41 2-53z"/>
+        <rect class="leg b" x="62" y="186" width="20" height="56" rx="10" fill="url(#sLeg)"/><rect class="leg a" x="160" y="186" width="20" height="56" rx="10" fill="url(#sLeg)"/>
+        <g class="sw-head" transform="translate(184 128) scale(.74) translate(-120 -86)"></g></g>`);
+    svg.querySelector('.sw-head').append(head.cloneNode(true));
+
+    document.querySelector('.bar').insertAdjacentHTML('beforebegin',
+      `<section class="pomo no-print" id="pomo" aria-label="Çalışma sayacı">
+        <div class="pomo-sera"><div class="p-face" id="pFace" data-mood="" aria-hidden="true"><svg viewBox="44 -4 152 146"></svg></div><p class="p-say" id="pSay"></p></div>
+        <div class="pomo-clock" id="pClock" data-phase="idle">
+          <svg viewBox="0 0 240 240" aria-hidden="true"><g id="pPetals"></g><circle cx="120" cy="120" r="70" fill="#fffdf6" stroke="#f2c230" stroke-width="4"/></svg>
+          <div class="pomo-read"><span id="pPhase"></span><strong id="pTime" role="timer"></strong><small id="pSub"></small></div>
+        </div>
+        <div>
+          <h2>Sera ile çalış</h2>
+          <fieldset id="pSet">
+            <div class="seg"><button type="button" data-p="25-5">25 / 5</button><button type="button" data-p="50-10">50 / 10</button><button type="button" data-p="free">Serbest</button></div>
+            <div class="p-row"><label>Çalışma <input type="number" id="pWork" min="1" max="180"> dk</label><label>Mola <input type="number" id="pBreak" min="1" max="60"> dk</label></div>
+            <div class="p-row"><label>Ders <select id="pLesson"></select></label></div>
+          </fieldset>
+          <div class="p-row"><button type="button" class="p-btn main" id="pGo"></button><button type="button" class="p-btn" id="pSkip"></button><button type="button" class="p-btn" id="pEnd">Bitir</button><button type="button" class="p-btn" id="pSound"></button></div>
+          <p class="p-today" id="pToday"></p><div id="pFish" aria-hidden="true"></div>
+        </div>
+      </section>`);
+    $('pFace').firstElementChild.append(head.cloneNode(true));
+    $('pPetals').innerHTML = [...Array(12)].map((_, i) => `<g transform="rotate(${i * 30} 120 120)"><ellipse class="petal-bg" cx="120" cy="35" rx="23" ry="33"/><ellipse class="petal-on" cx="120" cy="35" rx="23" ry="33"/></g>`).join('');
+    document.body.insertAdjacentHTML('beforeend', '<button type="button" class="p-pill no-print" id="pPill" hidden><b></b><span></span></button>');
+    garden.insertAdjacentHTML('beforeend', '<svg id="thread" aria-hidden="true"><path/></svg>');
+    garden.append($('yarn'));
+  }
+
+  /* ----- Sera'nın hareketi ----- */
+  const S = { x: 0, y: 0, f: 1, home: true, scale: 1, lift: 0, mode: 'stop', until: Infinity, then: null, leap: null, held: false, task: '', pal: null };
+  const Y = { x: 0, y: 0, vx: 0, vy: 0, r: 0, held: false, dragged: false, trail: [], n: 0 };
+  const focusing = () => P.run && P.phase === 'work';
+  const fill = (key, o) => pick(SAY[key]).replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+  function say(text) { lastSaid = text; $('bubble').textContent = text; $('pSay').textContent = text; }
+  function baseMood() { return focusing() ? 'focus' : bedtime() && S.home && !P.run ? 'sleep' : ''; }
+  function mood(name, ms) {
+    spot.dataset.mood = $('pFace').dataset.mood = name;
+    clearTimeout(moodTimer);
+    if (ms) moodTimer = setTimeout(() => mood(baseMood()), ms);
+  }
+  function groundScale(y) { return (G.small ? .64 : .58) * (.88 + .26 * y / G.H); }
+  function placeSera() {
+    const h = G.home, k = h.w / 240, half = G.small ? 123 : 148;
+    if (!S.leap) S.scale = S.home ? 1 : groundScale(S.y);
+    spot.style.transform = `translate(${S.x - h.x}px,${S.y - S.lift - (h.y - 28 * k)}px)`;
+    spot.style.zIndex = S.held ? 5000 : Math.round(S.home ? h.y : S.leap ? Math.max(S.y, h.y) + 2 : S.y);
+    $('seraBtn').style.transform = `scale(${S.scale})`;
+    spot.style.setProperty('--sf', S.f);
+    spot.style.setProperty('--drop', (1 - S.scale) * 242 * k + 'px');
+    spot.style.setProperty('--bx', clamp(S.x, half, G.W - half) - S.x + 'px');
+    Object.assign(G.sera, { x: S.x, y: S.home ? h.y : S.y, w: h.w * S.scale, h: h.h * S.scale });
+  }
+  function fitSera() {
+    const fresh = S.g !== G;
+    S.g = G;
+    if (!G.home) G.home = { ...G.sera };
+    const h = G.home;
+    Object.assign(stump.style, { left: h.x - h.w / 2 + 'px', top: h.y - h.h + 'px', width: h.w + 'px', height: h.h + 'px', zIndex: Math.round(h.y) - 1 });
+    Object.assign(S, { x: h.x, y: h.y - 28 * h.w / 240, home: true, lift: 0, leap: null, held: false, task: '', pal: null, mode: 'stop', until: Infinity, then: null });
+    spot.dataset.mode = 'sit';
+    if (fresh) { Object.assign(Y, { x: clamp(h.x + h.w * .66, 34, G.W - 34), y: h.y + 6, vx: 0, vy: 0, trail: [] }); placeYarn(); }
+    placeSera();
+  }
+  function go(x, y, fast, arrive) { Object.assign(S, { tx: x, ty: y, fast, arrive, mode: 'walk', dodge: 0, giveUp: performance.now() + 11000 }); }
+  function stay(ms, then) { Object.assign(S, { mode: 'stop', until: performance.now() + ms, then }); }
+  function leapS(x, y, home, then) {
+    const s1 = home ? 1 : groundScale(y);
+    if (Math.abs(x - S.x) > 4) S.f = x > S.x ? 1 : -1;
+    S.leap = { x0: S.x, y0: S.y, s0: S.scale, x, y, s1, home, then, t0: performance.now() };
+    S.home = false;
+  }
+  function freePoint() {
+    const h = G.home;
+    let p;
+    for (let i = 0; i < 20; i++) {
+      p = { x: 60 + Math.random() * (G.W - 120), y: G.top + 60 + Math.random() * (G.bottom - G.top - 60) };
+      if (!inPond(p.x, p.y, 26) && !(Math.abs(p.x - h.x) < h.w * .5 && Math.abs(p.y - h.y) < 46)) break;
+    }
+    return p;
+  }
+  function offStump(then) {
+    const h = G.home, sd = Math.random() < .5 ? -1 : 1;
+    mood(focusing() ? 'focus' : '');
+    leapS(clamp(h.x + sd * h.w * .6, 50, G.W - 50), Math.min(G.bottom, h.y + 10), false, then);
+  }
+  function goHome() {
+    if (S.home || S.leap || S.held) return;
+    const h = G.home, sd = S.x < h.x ? -1 : 1;
+    S.task = 'home'; S.pal = null;
+    go(clamp(h.x + sd * h.w * .58, 50, G.W - 50), Math.min(G.bottom, h.y + 8), focusing(), () =>
+      leapS(h.x, h.y - 28 * h.w / 240, true, () => { S.task = ''; stay(Infinity); mood(baseMood()); }));
+  }
+  function roam(n = 2) {
+    if (S.leap || S.held) return;
+    if (S.home) return offStump(() => roam(n));
+    if (n <= 0 || focusing()) return goHome();
+    S.task = 'roam';
+    mood('');
+    const p = freePoint();
+    go(p.x, p.y, false, () => {
+      const list = SERA_ACTS.filter(a => !['zoom', 'push', lastAct].includes(a[0])), a = list[Math.floor(Math.random() * list.length)];
+      lastAct = a[0];
+      mood(a[0], a[1]);
+      if (Math.random() < .7) say(pick(SAY[a[2]]));
+      stay(a[1] + 150, () => roam(n - 1));
+    });
+  }
+  function zoomies(n = 5) {
+    if (S.leap || S.held) return;
+    if (S.home) return offStump(() => zoomies(n));
+    if (S.task !== 'zoom') say(pick(SAY.zoom));
+    S.task = 'zoom';
+    if (n <= 0) return goHome();
+    const p = freePoint();
+    go(p.x, p.y, true, () => zoomies(n - 1));
+  }
+
+  /* ----- Yumak ----- */
+  function placeYarn() {
+    const w = G.small ? 36 : 46, el = $('yarn').style;
+    el.transform = `translate(${Y.x - w / 2}px,${Y.y - w * .86}px) rotate(${Y.r}deg)`;
+    el.zIndex = Y.held ? 5001 : Math.round(Y.y);
+    const t = Y.trail, last = t[t.length - 1], cy = Y.y - w * .3;
+    if (!last || Math.hypot(last[0] - Y.x, last[1] - cy) > 7) { t.push([Math.round(Y.x), Math.round(cy)]); if (t.length > 52) t.shift(); }
+    $('thread').firstElementChild.setAttribute('d', t.length > 1 ? 'M' + t.join('L') : '');
+  }
+  function yarnStep(dt) {
+    if (Y.held) return;
+    const v = Math.hypot(Y.vx, Y.vy);
+    if (v < .006) {
+      if (Y.trail.length > 6 && ++Y.n % 6 === 0) { Y.trail.shift(); placeYarn(); }
+      return;
+    }
+    Y.x += Y.vx * dt; Y.y += Y.vy * dt; Y.r += Y.vx * dt * 2.6;
+    const fr = Math.exp(-dt / 650);
+    Y.vx *= fr; Y.vy *= fr;
+    if (Y.x < 34 || Y.x > G.W - 34) { Y.vx *= -.8; Y.x = clamp(Y.x, 34, G.W - 34); }
+    if (Y.y < G.top + 10 || Y.y > G.bottom) { Y.vy *= -.8; Y.y = clamp(Y.y, G.top + 10, G.bottom); }
+    if (inPond(Y.x, Y.y, 14)) {
+      const p = G.pond, a = Math.atan2((Y.y - p.y) / p.ry, (Y.x - p.x) / p.rx);
+      Y.x = p.x + Math.cos(a) * (p.rx + 16); Y.y = p.y + Math.sin(a) * (p.ry + 16);
+      Y.vx = Math.cos(a) * v * .7; Y.vy = Math.sin(a) * v * .5;
+    }
+    placeYarn();
+  }
+  function kick(dir) {
+    const m = G.small ? .6 : 1;
+    Y.vx = dir * (.32 + Math.random() * .4) * m;
+    Y.vy = (Math.random() - .5) * .55 * m;
+  }
+  function chaseYarn() { go(Y.x, Y.y, true, swatYarn); }
+  function swatYarn() {
+    S.f = Y.x >= S.x ? 1 : -1;
+    placeSera();
+    mood('play', 700);
+    if (Y.held) return stay(760, chaseYarn);
+    kick(S.f);
+    if (--S.hits > 0) return stay(760, chaseYarn);
+    stay(1000, () => {
+      mood('happy', 2600);
+      say(pick(SAY.yarnWin));
+      stay(2800, () => { S.task = ''; focusing() || Math.random() < .5 ? goHome() : roam(1); });
+    });
+  }
+  function startYarn(n) {
+    if (still()) { mood('play', 6300); return say(pick(SAY.play)); }
+    if (S.held) return;
+    S.hits = n;
+    if (S.task === 'yarn' || S.leap) return;
+    const begin = () => { S.task = 'yarn'; mood(focusing() ? 'focus' : ''); chaseYarn(); };
+    say(pick(SAY.play));
+    S.home ? offStump(begin) : begin();
+  }
+  function playYarn() {
+    if (Y.dragged) return;
+    pats = [];
+    if (!still()) kick(Math.random() < .5 ? -1 : 1);
+    startYarn(6);
+  }
+  {
+    const el = $('yarn');
+    let g = null;
+    el.addEventListener('pointerdown', e => { if (!e.button) { el.setPointerCapture(e.pointerId); g = { x: e.clientX, y: e.clientY, t: e.timeStamp, moved: false }; } });
+    el.addEventListener('pointermove', e => {
+      if (!g) return;
+      if (!g.moved && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 6) return;
+      if (!g.moved) { g.moved = true; Y.held = true; startYarn(5); }
+      const r = garden.getBoundingClientRect(), dt = Math.max(8, e.timeStamp - g.t);
+      Y.vx = Y.vx * .5 + (e.clientX - g.x) / dt * .5; Y.vy = Y.vy * .5 + (e.clientY - g.y) / dt * .5;
+      Y.r += (e.clientX - g.x) * 2;
+      Object.assign(g, { x: e.clientX, y: e.clientY, t: e.timeStamp });
+      Y.x = clamp(e.clientX - r.left, 34, G.W - 34);
+      Y.y = clamp(e.clientY - r.top + 14, G.top + 10, G.bottom);
+      placeYarn();
+    });
+    const end = () => {
+      if (g && g.moved) {
+        Y.held = false; Y.dragged = true;
+        setTimeout(() => { Y.dragged = false; }, 80);
+        Y.vx = clamp(Y.vx, -1.1, 1.1); Y.vy = clamp(Y.vy, -.8, .8);
+        if (inPond(Y.x, Y.y)) { drops(Y.x, Y.y - 8, 12, 50); Y.vy = Y.vy || .3; say(pick(SAY.yarnWet)); }
+      }
+      g = null;
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+
+  /* ----- Sera ve diğer kediler ----- */
+  function afterPlay() { S.task = ''; S.pal = null; focusing() || Math.random() < .5 ? goHome() : roam(1); }
+  function playCat() {
+    if (S.leap || S.held || still()) return;
+    const list = cats.filter(c => !c.wet && !['held', 'swim', 'leap'].includes(c.mode));
+    const o = list[Math.floor(Math.random() * list.length)];
+    if (!o) return roam(1);
+    S.home ? offStump(() => playWith(o)) : playWith(o);
+  }
+  function playWith(o) {
+    if (o.mode === 'held' || o.mode === 'swim') return goHome();
+    const chase = Math.random() < .65, now = performance.now();
+    S.task = 'cat'; S.pal = o; o.prey = null; o.goal = '';
+    mood('');
+    if (chase) {
+      say(fill('catChase', { ad: o.name }));
+      talk(o, pick(['Aaa, Sera!', 'Kaçıyorum!', 'Yakalayamazsın!']));
+      o.fast = now + 4500;
+      target(o);
+    } else {
+      say(fill('catGreet', { ad: o.name }));
+      setMode(o, 'sit'); o.until = now + 12000; place(o);
+    }
+    go(o.x, o.y, chase, () => meet(o, chase));
+  }
+  function meet(o, chase) {
+    const now = performance.now();
+    if (Math.hypot(o.x - S.x, o.y - S.y) > 150) { say('Yoruldum. Bu kaybettiğim anlamına gelmez.'); return goHome(); }
+    S.f = o.x >= S.x ? 1 : -1;
+    placeSera();
+    o.f = -S.f;
+    if (chase) {
+      setMode(o, 'roll'); o.until = now + 3000; place(o);
+      mood('play', 2700);
+      say(fill('catCaught', { ad: o.name }));
+      talk(o, pick(['Hahaha!', 'Pes!', 'Gıdıklanıyorum!']));
+      stay(2900, () => Math.random() < .5 ? race(o) : afterPlay());
+    } else {
+      setMode(o, 'sit'); o.until = now + 3900; place(o);
+      mood('happy', 3500);
+      talk(o, 'mırrr');
+      hearts((o.x + S.x) / 2, S.y - 60);
+      stay(3700, afterPlay);
+    }
+  }
+  function race(o) {
+    const p = freePoint();
+    S.task = 'race'; S.pal = null;
+    mood('');
+    say(fill('catRace', { ad: o.name }));
+    if (o.mode !== 'held' && o.mode !== 'swim') {
+      Object.assign(o, { tx: clamp(p.x + (p.x > G.W / 2 ? -80 : 80), 34, G.W - 34), ty: p.y, fast: performance.now() + 7000, prey: null, goal: '' });
+      setMode(o, 'walk');
+      talk(o, 'Sıra bende!');
+    }
+    go(p.x, p.y, true, () => { mood('happy', 3000); say(pick(SAY.catTie)); stay(3200, afterPlay); });
+  }
+  function seraAct() {
+    if (S.task || S.leap || S.held) return;
+    const r = Math.random();
+    if (S.home && !still()) {
+      if (r < .27) return playYarn();
+      if (r < .5) return playCat();
+      if (r < .6) return zoomies();
+      if (r < .72) return roam(2);
+    }
+    const line = Math.random() < .25 && dersLine();
+    if (line) { mood('alert', 5500); return say(line); }
+    const list = SERA_ACTS.filter(a => a[0] !== lastAct && a[0] !== 'zoom'), a = list[Math.floor(Math.random() * list.length)];
+    lastAct = a[0];
+    mood(a[0], a[1]);
+    say(pick(SAY[a[2]]));
+  }
+  function seraStep(t, dt) {
+    if (S.held) return;
+    let pose = 'sit';
+    if (S.leap) {
+      const l = S.leap, u = clamp((t - l.t0) / 560, 0, 1);
+      S.x = l.x0 + (l.x - l.x0) * u; S.y = l.y0 + (l.y - l.y0) * u;
+      S.scale = l.s0 + (l.s1 - l.s0) * u;
+      S.lift = 280 * u * (1 - u);
+      pose = 'leap';
+      if (u === 1) { S.leap = null; S.lift = 0; S.home = l.home; S.mode = 'stop'; S.until = Infinity; if (l.then) l.then(); }
+    } else if (S.mode === 'walk') {
+      const m = spot.dataset.mood;
+      if (m === '' || m === 'focus') {
+        pose = 'walk';
+        const o = S.task === 'yarn' ? Y : S.task === 'cat' ? S.pal : null;
+        if (o === S.pal && o && (o.mode === 'held' || o.mode === 'swim')) { goHome(); return; }
+        if (o) {
+          const gap = (o === Y ? 62 : 78) * (G.small ? .7 : 1);
+          S.tx = clamp(o.x + (o.x >= S.x ? -gap : gap), 46, G.W - 46);
+          S.ty = clamp(o.y + 2, G.top + 30, G.bottom);
+        }
+        const dx = S.tx - S.x, dy = S.ty - S.y, d = Math.hypot(dx, dy);
+        if (d < 7 || t > S.giveUp) { S.mode = 'stop'; S.until = Infinity; S.arrive(); }
+        else {
+          const v = Math.min(d, (S.fast ? .25 : .075) * (G.small ? .75 : 1) * dt), nx = S.x + dx / d * v, ny = S.y + dy / d * v;
+          if (inPond(nx, ny, 16)) {
+            S.dodge = S.dodge || (S.x >= G.pond.x ? 1 : -1);
+            S.x += S.dodge * v;
+            S.y += (S.y < G.pond.y ? -1 : 1) * v * .6;
+          } else { S.x = nx; S.y = ny; }
+          if (Math.abs(dx) > 3) S.f = dx > 0 ? 1 : -1;
+        }
+      }
+    } else if (t > S.until) {
+      const f = S.then;
+      S.until = Infinity; S.then = null;
+      if (f) f();
+    }
+    const changed = spot.dataset.mode !== pose;
+    if (changed) spot.dataset.mode = pose;
+    spot.classList.toggle('dash', pose === 'walk' && !!S.fast);
+    if (changed || pose !== 'sit') placeSera();
+  }
+  function step(t) {
+    const dt = Math.min(50, t - lastT);
+    lastT = t;
+    if (S.g !== G) fitSera();
+    if (still()) { if (!S.home && !S.held) fitSera(); }
+    else if (gardenSeen) { cats.forEach(c => moveCat(c, t, dt)); seraStep(t, dt); yarnStep(dt); }
+    requestAnimationFrame(step);
+  }
+  {
+    const el = $('seraBtn');
+    let g = null;
+    spot.addEventListener('click', e => { if (S.dragged) e.stopPropagation(); }, true);
+    el.addEventListener('pointerdown', e => { if (!e.button) { el.setPointerCapture(e.pointerId); g = { x: e.clientX, y: e.clientY, moved: false }; } });
+    el.addEventListener('pointermove', e => {
+      if (!g) return;
+      if (!g.moved) {
+        if (Math.hypot(e.clientX - g.x, e.clientY - g.y) < 10) return;
+        g.moved = true;
+        Object.assign(S, { held: true, leap: null, lift: 0, home: false, task: '', pal: null, mode: 'stop', until: Infinity, then: null });
+        spot.dataset.mode = 'sit';
+        mood('held');
+        say(pick(SAY.held));
+      }
+      const r = garden.getBoundingClientRect();
+      S.x = clamp(e.clientX - r.left, 46, G.W - 46);
+      S.y = clamp(e.clientY - r.top + 130 * G.home.w / 240 * S.scale, G.top + 30, G.bottom);
+      placeSera();
+    });
+    const end = () => {
+      const moved = g && g.moved;
+      g = null;
+      if (!moved) return;
+      S.held = false; S.dragged = true;
+      setTimeout(() => { S.dragged = false; }, 80);
+      const h = G.home;
+      if (still()) return mood(baseMood());
+      if (inPond(S.x, S.y)) {
+        drops(S.x, S.y - 10, 24, 90);
+        fx('ring', S.x, S.y - 6);
+        spot.classList.add('wet');
+        setTimeout(() => spot.classList.remove('wet'), 15000);
+        mood('angry', 6000);
+        say(pick(SAY.seraWet));
+        leapS(S.x, Math.min(G.bottom, G.pond.y + G.pond.ry + 34), false, () => { drops(S.x, S.y - 50, 12, 70); stay(6200, goHome); });
+      } else if (Math.abs(S.x - h.x) < h.w * .5 && Math.abs(S.y - h.y) < 80) {
+        mood('happy', 2600);
+        leapS(h.x, h.y - 28 * h.w / 240, true, () => stay(Infinity));
+      } else {
+        mood('annoyed', 2600);
+        say(pick(SAY.putDown));
+        placeSera();
+        stay(2900, () => focusing() ? goHome() : roam(1));
+      }
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+
+  /* ----- Çalışma sayacı ----- */
+  const PKEY = 'medine_sayac_v1', MIN = 60000, FISH = 25 * MIN;
+  let P = { mode: '25-5', work: 25, brk: 5, brkNow: 5, phase: 'idle', run: false, base: 0, from: 0, seen: 0, last: 0, credited: 0, w5: false, round: 0, lesson: '', sound: true, days: {} };
+  try { P = { ...P, ...JSON.parse(localStorage.getItem(PKEY)) }; } catch (e) {}
+  if (P.run && Date.now() - P.seen > 5 * MIN) { P.base += Math.max(0, P.seen - P.from); P.run = false; }   // sayfa uzun süre kapalı kaldıysa duraklat
+  const saveP = () => { P.seen = Date.now(); try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) {} };
+  const elapsed = () => P.base + (P.run ? Date.now() - P.from : 0);
+  const goal = () => P.phase === 'break' ? P.brkNow * MIN : P.mode === 'free' ? 0 : P.work * MIN;
+  const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' : '') + pad(m) + ':' + pad(s % 60); };
+  const dur = ms => { const m = Math.floor(ms / MIN), h = Math.floor(m / 60); return (h ? h + ' sa ' : '') + (h && !(m % 60) ? '' : m % 60 + ' dk'); };
+  const today = () => { const k = nowTR().date; return P.days[k] || (P.days[k] = { t: 0, l: {} }); };
+
+  let audio, pSeen = true, pillTimer, fishShown = -1;
+  function initAudio() { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {} }
+  function chime(notes) {
+    if (!P.sound || !audio) return;
+    notes.forEach((f, i) => {
+      const t = audio.currentTime + i * .22, o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(.22, t + .03);
+      g.gain.exponentialRampToValueAtTime(.0001, t + .5);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t); o.stop(t + .55);
+    });
+  }
+  function tell(text, m = 'happy', ms = 5000) {
+    if (!S.held) mood(m, ms);
+    say(text);
+    $('pPill').lastElementChild.textContent = text;
+    clearTimeout(pillTimer);
+    pillTimer = setTimeout(() => { $('pPill').lastElementChild.textContent = ''; }, 8000);
+  }
+  function credit(ms) {
+    const d = ms - P.credited;
+    if (d <= 0) return 0;
+    const t = today(), before = Math.floor(t.t / (60 * MIN)), name = P.lesson || 'Genel çalışma';
+    P.credited = ms;
+    t.t += d;
+    t.l[name] = (t.l[name] || 0) + d;
+    const h = Math.floor(t.t / (60 * MIN));
+    return h > before ? h : 0;
+  }
+  function startTimer() {
+    initAudio();
+    const fresh = P.phase === 'idle';
+    if (fresh) Object.assign(P, { phase: 'work', base: 0, last: 0, credited: 0, w5: false, lesson: $('pLesson').value });
+    P.run = true;
+    P.from = Date.now();
+    const lines = fresh && DERS[firstWord(P.lesson)];
+    if (P.phase === 'work') goHome();
+    tell(lines && Math.random() < .4 ? pick(lines) : pick(SAY[fresh ? 'tStart' : 'tResume']), 'happy', 3500);
+    saveP();
+    drawTimer();
+  }
+  function pauseTimer() {
+    P.base = elapsed();
+    P.run = false;
+    if (P.phase === 'work') credit(P.base);
+    tell(pick(SAY.tPause), 'alert', 4500);
+    saveP();
+    drawTimer();
+  }
+  function endWork(full) {
+    const ms = full && goal() ? goal() : elapsed();
+    credit(ms);
+    if (full) P.round++;
+    const long = full && P.round % 4 === 0, dk = Math.floor(ms / MIN);
+    P.brkNow = long ? Math.max(15, P.brk * 3) : P.brk;
+    Object.assign(P, { phase: 'break', base: 0, from: Date.now(), last: 0, run: true });
+    chime([660, 880, 1100]);
+    tell(long ? fill('tLong', { mola: P.brkNow }) : full || dk >= 20 ? fill('tBreak', { dk }) : pick(SAY.tSkip), 'happy', 3500);
+    setTimeout(() => { if (P.phase === 'break' && P.run && gardenSeen && !S.task && !still()) Math.random() < .5 ? playYarn() : playCat(); }, 4000);
+    saveP();
+    drawTimer();
+  }
+  function endBreak() {
+    Object.assign(P, { phase: 'idle', base: 0, run: false, last: 0 });
+    chime([880, 660]);
+    tell(pick(SAY.tBack), 'alert', 6000);
+    saveP();
+    drawTimer();
+  }
+  function stopTimer() {
+    const e = elapsed(), dk = Math.floor(e / MIN), work = P.phase === 'work';
+    if (work) credit(goal() ? Math.min(e, goal()) : e);
+    Object.assign(P, { phase: 'idle', base: 0, run: false, last: 0, round: 0 });
+    if (work) tell(dk < 2 ? pick(SAY.tShort) : fill(dk < 25 ? 'tMid' : 'tEnd', { dk }), dk < 2 ? 'annoyed' : 'happy');
+    else tell('Bugünlük bu kadarsa ben de kütüğüme dönüyorum. İyi çalıştık.');
+    saveP();
+    drawTimer();
+  }
+  function tickTimer() {
+    if (!P.run) return;
+    const e = elapsed(), g = goal(), work = P.phase === 'work';
+    const hour = work ? credit(g ? Math.min(e, g) : e) : 0;
+    if (g && e >= g) return work ? endWork(true) : endBreak();
+    const m = Math.floor(e / MIN);
+    if (work && g && P.work >= 20 && g - e <= 5 * MIN && !P.w5) { P.w5 = true; P.last = m; tell(pick(SAY.tLast), 'alert'); }
+    else if (m > P.last) {
+      const lines = work ? WORK_LINES : BREAK_LINES;
+      const hit = Object.keys(lines).map(Number).filter(x => x > P.last && x <= m).pop();
+      P.last = m;
+      if (hit) tell(pick(lines[hit]));
+      else if (hour) tell(`Bugün toplam ${hour} saat çalıştın. Ben o kadar sadece uyurum.`);
+    }
+    if (Date.now() - P.seen > 10000) saveP();
+    drawTimer();
+  }
+  function drawTimer() {
+    const e = elapsed(), g = goal(), idle = P.phase === 'idle', free = !g, dk = Math.floor(e / MIN);
+    const time = clock(idle ? g / 1000 : g ? Math.ceil(Math.max(0, g - e) / 1000) : Math.floor(e / 1000));
+    const phase = idle ? 'Hazır' : !P.run ? 'Durdu' : P.phase === 'work' ? 'Çalışma' : 'Mola';
+    $('pClock').dataset.phase = P.phase;
+    $('pTime').textContent = time;
+    $('pPhase').textContent = phase;
+    $('pSub').textContent = idle ? (free ? 'İstediğin kadar' : `${P.brk} dk mola`) : P.phase === 'break' ? 'Gerin, su iç' : free ? P.lesson : `${dk} dk oldu, tur ${P.round % 4 + 1}/4`;
+    const p = idle ? 0 : g ? clamp(e / g, 0, 1) : e % FISH / FISH;
+    $('pPetals').querySelectorAll('.petal-on').forEach((el, i) => {
+      const s = clamp(p * 12 - i, 0, 1);
+      el.setAttribute('transform', `translate(120 66) scale(${s}) translate(-120 -66)`);
+    });
+    $('pSet').disabled = !idle;
+    document.querySelectorAll('.seg button').forEach(b => { b.classList.toggle('on', b.dataset.p === P.mode); b.setAttribute('aria-pressed', b.dataset.p === P.mode); });
+    $('pWork').disabled = P.mode === 'free';
+    $('pGo').textContent = idle ? 'Başlat' : P.run ? 'Duraklat' : 'Devam et';
+    $('pSkip').hidden = $('pEnd').hidden = idle;
+    $('pSkip').textContent = P.phase === 'break' ? 'Molayı bitir' : 'Molaya geç';
+    $('pSound').textContent = P.sound ? 'Ses açık' : 'Ses kapalı';
+    $('pSound').setAttribute('aria-pressed', P.sound);
+    const t = today(), fish = Math.floor(t.t / FISH);
+    $('pToday').textContent = t.t < MIN ? 'Her 25 dakika çalışma Sera\'ya bir balık kazandırır.'
+      : `Bugün ${dur(t.t)} çalıştın, ${fish} balık. ` + Object.entries(t.l).filter(x => x[1] >= MIN).sort((a, b) => b[1] - a[1]).map(([n, ms]) => `${n} ${dur(ms)}`).join(', ');
+    if (fish !== fishShown) {
+      fishShown = fish;
+      $('pFish').innerHTML = '<svg viewBox="0 0 34 18"><path fill="#f39a4a" d="M2 9q10-11 20-1l9-7v16l-9-7Q12 20 2 9z"/><circle cx="8.500" cy="8" r="1.500" fill="#3b2f4a"/></svg>'.repeat(Math.min(fish, 24));
+    }
+    $('pPill').hidden = idle || pSeen;
+    $('pPill').firstElementChild.textContent = `${time} ${phase}`;
+    document.title = idle ? 'Sera\'nın Bahçesi' : `${time} ${phase} | Sera'nın Bahçesi`;
+  }
+  function fillLessons() {
+    const { date, min } = nowTR(), keep = $('pLesson').value || P.lesson;
+    const names = [...new Set(ORDER.map(k => state.cells[k] && state.cells[k].text).filter(Boolean).map(lesson)), 'Genel çalışma'];
+    const s = SLOTS.find(s => min < toMin(s.slice(6)) && state.cells[`${date}__${s}`] && state.cells[`${date}__${s}`].text);
+    $('pLesson').innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
+    $('pLesson').value = names.includes(keep) ? keep : s ? lesson(state.cells[`${date}__${s}`].text) : names[0];
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    P.mode = b.dataset.p;
+    if (P.mode !== 'free') [P.work, P.brk] = P.mode.split('-').map(Number);
+    $('pWork').value = P.work; $('pBreak').value = P.brk;
+    saveP(); drawTimer();
+  }));
+  $('pWork').addEventListener('change', e => { P.work = e.target.value = clamp(Math.round(+e.target.value) || 25, 1, 180); P.mode = `${P.work}-${P.brk}`; saveP(); drawTimer(); });
+  $('pBreak').addEventListener('change', e => { P.brk = e.target.value = clamp(Math.round(+e.target.value) || 5, 1, 60); if (P.mode !== 'free') P.mode = `${P.work}-${P.brk}`; saveP(); drawTimer(); });
+  $('pGo').addEventListener('click', () => P.run ? pauseTimer() : startTimer());
+  $('pSkip').addEventListener('click', () => { if (P.phase === 'break') { endBreak(); startTimer(); } else endWork(false); });
+  $('pEnd').addEventListener('click', stopTimer);
+  $('pSound').addEventListener('click', () => { P.sound = !P.sound; initAudio(); if (P.sound) chime([880]); saveP(); drawTimer(); });
+  $('pPill').addEventListener('click', () => $('pomo').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }));
+  root.addEventListener('input', fillLessons);
+  $('pWork').value = P.work;
+  $('pBreak').value = P.brk;
+  fillLessons();
+  drawTimer();
+  new IntersectionObserver(([en]) => { pSeen = en.isIntersecting; drawTimer(); }, { threshold: .2 }).observe($('pomo'));
+  setInterval(tickTimer, 500);
 
   /* ----- Başlat ----- */
   function renderAll() { render(); applyView(); drawGarden(); refreshTime(); }
